@@ -65,12 +65,17 @@
 **首选：网盘打包版（蓝奏云，无需登录）**
 包含全部所需文件：`ScriptHookV 3889.0/1158.13`（传承版+增强版通用）、`PyLoaderV 0.7`、`car_radio_music.py` 主脚本。
 
-> https://wwbuf.lanzout.com/iUCVb43o7x2j
+> https://wwbuf.lanzout.com/b00tcq84qh
+> 提取码：`1234`（蓝奏云，无需登录）
 
 **备选：GitHub Releases**
 包含同样内容的一站式压缩包（与网盘打包版一致，网盘失效时使用）：
 
 > https://github.com/SiverKing/GTA5_CarRadioMusicMod/releases
+
+> 💡 **强烈建议使用打包版**：打包版内的 PyLoaderV `pyscript` 已预先清理，
+> 高危示例脚本 `army_at_6stars.py`（6 星通缉刷兵，**在增强版上会导致游戏闪退**）
+> 已改为 `.bak` 停用，开箱即用、无需额外处理。
 
 **兜底：官网单独下载**
 
@@ -115,6 +120,11 @@ shvpy_runtime/       ← 嵌入式 Python 3.12 运行时（不要改名）
 ```
 
 > 自带示例 `hello.py`、`vehicle_demo.py` 可保留可删除，不影响功能。
+
+> ⚠ **如果是从 PyLoaderV 官网（gta5-mods.com）下载的**，其 `pyscript\` 自带示例脚本，
+> 请务必删除（或改为 `.bak` 后缀），**尤其是 `army_at_6stars.py`**——
+> 它会持续刷兵并对实体调用大量原生函数，在增强版（Enhanced）上**实测会导致游戏闪退**。
+> 使用本项目的网盘/GitHub Releases 打包版则无需处理（已预先停用）。
 
 ### 第 3 步：放置本脚本
 
@@ -167,6 +177,9 @@ A：说明 ASI 加载链没跑起来。按顺序检查：
    - 检查 ScriptHookV 版本是否匹配当前游戏版本
 2. 有 `ScriptHookV.log` 但无 `PyloaderV.log`：确认 `PyloaderV.asi`、`shvpy_runtime/` 就位。
 3. 有 `PyloaderV.log` 但脚本未加载：查看日志中的语法错误，确认 `pyscript\car_radio_music.py` 路径正确。
+
+**Q：游戏玩着玩着闪退？**
+A：最常见原因是 PyLoaderV 自带的示例脚本 `army_at_6stars.py`（6 星通缉刷兵）——增强版上**实测会导致闪退**。将其从 `pyscript\` 删除（或改为 `.bak` 后缀）即可。使用本项目打包版（网盘/GitHub Releases）无需处理，已预先停用。
 
 **Q：方向反了（该播的暂停了、该停的播了）？**
 A：Windows 只有"播放/暂停切换键"，脚本靠维护的播放状态保证方向。若你手动切过音乐状态（或手机/浏览器播放），状态会失步。按 **F8** 重置，下次进车会强制发一次播放；也可设置 `MANAGED_PLAYING_INIT = True/False` 匹配实际状态。

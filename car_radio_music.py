@@ -47,8 +47,13 @@ THE SOFTWARE.
 
 try:
     import gta                      # PyloaderV 内置模块（游戏内才有）
+    # 注意：宿主不会自动把 pylib 子模块挂到 gta 上，
+    # 必须显式导入，否则 gta.player 等属性不存在（AttributeError）
+    from gta import player
+    from gta import ui
+    from gta.natives.hud import IS_PAUSE_MENU_ACTIVE
 except Exception:
-    gta = None                      # 游戏外（单测）环境
+    gta = player = ui = IS_PAUSE_MENU_ACTIVE = None   # 游戏外（单测）环境
 
 import ctypes
 
@@ -271,7 +276,7 @@ def _notify(message):
     if not NOTIFY_ENABLED:
         return
     try:
-        gta.ui.notify(message)
+        ui.notify(message)
     except Exception:
         pass
 
@@ -281,7 +286,6 @@ def _pause_menu_active():
     if gta is None or not PAUSE_MENU_GUARD:
         return False
     try:
-        from gta.natives.hud import IS_PAUSE_MENU_ACTIVE
         return bool(IS_PAUSE_MENU_ACTIVE())
     except Exception:
         return False
@@ -292,7 +296,7 @@ def _read_in_car():
     if gta is None:
         return False
     try:
-        ped = gta.player.current().ped
+        ped = player.current().ped
         if not ped.handle:
             return None                    # 加载/死亡切换中，跳过本帧
         return bool(ped.is_in_vehicle())   # IS_PED_IN_ANY_VEHICLE(handle, False)
